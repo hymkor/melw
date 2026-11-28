@@ -2,6 +2,10 @@ Changelog
 ========
 ( English / [Japanese](./CHANGELOG_ja.md) )
 
+v0.5.1
+------
+Nov 28, 2026
+
 - Remove width constraints from editor and preview columns, which were too narrow in preview mode (#17)
 
 v0.5.0
