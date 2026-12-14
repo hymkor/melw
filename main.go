@@ -92,7 +92,7 @@ func (h *Handler) listIndex(w http.ResponseWriter, req *http.Request) error {
 	io.WriteString(w, "</p><ul>\n")
 	for _, entry := range files {
 		name := entry.Name()
-		if !all {
+		if !all && !entry.IsDir() {
 			if name[0] == '.' {
 				continue
 			}
