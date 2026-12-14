@@ -2,6 +2,8 @@ Changelog
 ========
 ( [English](./CHANGELOG.md) / Japanese )
 
+- デフォルトの一覧モードで、サブディレクトリも表示するようにした。 (#18)
+
 v0.5.1
 ------
 Nov 28, 2026
