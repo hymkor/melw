@@ -2,6 +2,8 @@ Changelog
 ========
 ( English / [Japanese](./CHANGELOG_ja.md) )
 
+- Show subdirectories in the default listing mode (#18)
+
 v0.5.1
 ------
 Nov 28, 2026
