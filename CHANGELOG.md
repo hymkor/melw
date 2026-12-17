@@ -2,6 +2,8 @@ Changelog
 ========
 ( English / [Japanese](./CHANGELOG_ja.md) )
 
+- Fix excessive spacing at the end of nested lists (#19)
+
 v0.5.2
 ------
 Dec 14, 2026

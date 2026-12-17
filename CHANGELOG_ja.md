@@ -2,6 +2,8 @@ Changelog
 ========
 ( [English](./CHANGELOG.md) / Japanese )
 
+- ネストされたリストの過剰なスペースを修正 (#19)
+
 v0.5.2
 ------
 Dec 14, 2026
