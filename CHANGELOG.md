@@ -2,7 +2,7 @@ Changelog
 ========
 ( English / [Japanese](./CHANGELOG_ja.md) )
 
-- Fix excessive spacing at the end of nested lists (#19)
+- Improve spacing in nested lists, including lists with blank lines between items (#19, #20)
 
 v0.5.2
 ------
