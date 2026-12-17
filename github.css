@@ -44,6 +44,14 @@
     margin-bottom: 0;
 }
 
+.markdown-body li > p {
+    margin-top: 1em;
+}
+
+.markdown-body li + li {
+    margin-top: .25em;
+}
+
 .markdown-body a {
     color: #0969da;
     text-decoration: none;
