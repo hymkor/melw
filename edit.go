@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-func drawForm(w http.ResponseWriter, req *http.Request, netPath, source string) error {
+func (h *Handler) drawForm(w http.ResponseWriter, req *http.Request, netPath, source string) error {
 	path_ := html.EscapeString(netPath)
 	fmt.Fprintf(w, "<form action=\"%s\" method=\"POST\">\n", path_)
 	defer io.WriteString(w, "</form>\n")
@@ -24,7 +24,7 @@ func drawForm(w http.ResponseWriter, req *http.Request, netPath, source string) 
 	io.WriteString(w, "<input type=\"submit\" name=\"a\" value=\"Cancel\" style=\"float:right\" />\n")
 	io.WriteString(w, "</div>\n") // close class=buttons
 	io.WriteString(w, "</div>\n") // close class=editor-pane
-	htmls, err := markdownToHtml([]byte(source))
+	htmls, err := h.markdownToHtml([]byte(source))
 	if err != nil {
 		return err
 	}
@@ -58,14 +58,14 @@ func (h *Handler) doEdit(w http.ResponseWriter, req *http.Request, netPath strin
 	}
 	showOK(w)
 	fmt.Fprintf(w, htmlHeader2, gitHubCss)
-	err = drawForm(w, req, netPath, string(source))
+	err = h.drawForm(w, req, netPath, string(source))
 	fmt.Fprintln(w, "</body></html>\n")
 	return err
 }
 
 func (h *Handler) actionRawPreview(w http.ResponseWriter, req *http.Request) error {
 	source := req.FormValue("text")
-	htmls, err := markdownToHtml([]byte(source))
+	htmls, err := h.markdownToHtml([]byte(source))
 	if err != nil {
 		return err
 	}

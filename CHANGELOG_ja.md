@@ -3,6 +3,8 @@ Changelog
 ( [English](./CHANGELOG.md) / Japanese )
 
 - ネストされたリストのスペースを改善した (#19, #20)
+- ソースの生HTMLを有効にするオプション `-unsafe` を追加 (#21)
+- ソースの改行コードを `<br\>` で出力するオプション `-hardwrap` を追加 (#21)
 
 v0.5.2
 ------

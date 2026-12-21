@@ -1,3 +1,5 @@
+github.com/hymkor/struct2flag v0.2.0 h1:aHwxThkvxVnidAnMnSHCPFboMnL9BfsyR9BjGqcM9X8=
+github.com/hymkor/struct2flag v0.2.0/go.mod h1:Je1TEampOZlaARtEv1LFIuw1dVT1BZmIa1swu8NZh2M=
 github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c h1:+mdjkGKdHQG3305AYmdv1U2eRNDiU2ErMBj1gwrq8eQ=
 github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c/go.mod h1:7rwL4CYBLnjLxUqIJNnCWiEdr3bn6IUYi15bNlnbCCU=
 github.com/yuin/goldmark/v2 v2.1.1 h1:DH0Z59zTQWPgs+N4j1Gz5XEwnF8eoEZHCqSdaw+QQhY=

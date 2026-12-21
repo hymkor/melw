@@ -3,6 +3,8 @@ Changelog
 ( English / [Japanese](./CHANGELOG_ja.md) )
 
 - Improve spacing in nested lists, including lists with blank lines between items (#19, #20)
+- Add a option `-unsafe` to render raw HTML or potentially dangerous links (#21)
+- Add a option `-harwrap` to render newlines as `<br>` (#21)
 
 v0.5.2
 ------
