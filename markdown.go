@@ -137,9 +137,9 @@ func setMarkdownOptions(enableHTML bool, hardwrap bool) {
 	markdownRenderer = goldmarkHTML.New(rendererOptions...)
 }
 
-func markdownToHtml(source []byte) (io.WriterTo, error) {
+func (h *Handler) markdownToHtml(source []byte) (io.WriterTo, error) {
 	if markdownParser == nil {
-		setMarkdownOptions(false, false)
+		setMarkdownOptions(h.Unsafe, h.HardWrap)
 	}
 	var buffer bytes.Buffer
 	doc := markdownParser.Parse(source)
@@ -152,7 +152,7 @@ func (h *Handler) serveMarkdown(w http.ResponseWriter, req *http.Request) error 
 	if err != nil {
 		return err
 	}
-	body, err := markdownToHtml(source)
+	body, err := h.markdownToHtml(source)
 	if err != nil {
 		return err
 	}

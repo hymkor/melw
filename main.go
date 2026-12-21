@@ -162,9 +162,11 @@ func handleCtrlC(ctx context.Context, service *http.Server) (
 }
 
 type Config struct {
-	WorkDir string `flag:"C,Change working directory"`
-	Port    uint   `flag:"P,Port number"` // 8000
-	Start   bool   `flag:"start,Open web browser at startup"`
+	WorkDir  string `flag:"C,Change working directory"`
+	Port     uint   `flag:"P,Port number"`
+	Start    bool   `flag:"start,Open web browser at startup"`
+	Unsafe   bool   `flag:"unsafe,Render raw HTML or potentially dangerous links"`
+	HardWrap bool   `flag:"hardwrap,Render newlines as <br>."`
 }
 
 func New() *Config {
@@ -200,6 +202,7 @@ func (cfg Config) Run() error {
 	defer cancel()
 
 	handler := &Handler{
+		Config: &cfg,
 		root:   root,
 		cancel: cancel,
 	}

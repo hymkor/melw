@@ -13,6 +13,7 @@ import (
 )
 
 type Handler struct {
+	*Config
 	root   *os.Root
 	cancel context.CancelFunc
 }
