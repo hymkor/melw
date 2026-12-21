@@ -20,6 +20,8 @@ import (
 	"time"
 
 	"github.com/pkg/browser"
+
+	"github.com/hymkor/struct2flag"
 )
 
 var jumpTable = map[string]func(h *Handler, w http.ResponseWriter, req *http.Request) error{
@@ -137,12 +139,6 @@ func (h *Handler) actionSleep(w http.ResponseWriter, req *http.Request) error {
 	return nil
 }
 
-var (
-	flagC     = flag.String("C", "", "Change working directory")
-	flagP     = flag.Uint("P", 8000, "Port number")
-	flagStart = flag.Bool("start", false, "Open web browser at startup")
-)
-
 const timeoutSeconds = 5
 
 func handleCtrlC(ctx context.Context, service *http.Server) (
@@ -165,9 +161,21 @@ func handleCtrlC(ctx context.Context, service *http.Server) (
 	return ctx, stop
 }
 
-func mains() error {
-	if *flagC != "" {
-		if err := os.Chdir(*flagC); err != nil {
+type Config struct {
+	WorkDir string `flag:"C,Change working directory"`
+	Port    uint   `flag:"P,Port number"` // 8000
+	Start   bool   `flag:"start,Open web browser at startup"`
+}
+
+func New() *Config {
+	return &Config{
+		Port: 8000,
+	}
+}
+
+func (cfg Config) Run() error {
+	if cfg.WorkDir != "" {
+		if err := os.Chdir(cfg.WorkDir); err != nil {
 			return err
 		}
 	}
@@ -176,11 +184,11 @@ func mains() error {
 		return err
 	}
 
-	listener, err := net.Listen("tcp", fmt.Sprintf(":%d", *flagP))
+	listener, err := net.Listen("tcp", fmt.Sprintf(":%d", cfg.Port))
 	if err != nil {
 		return err
 	}
-	if *flagStart {
+	if cfg.Start {
 		url := "http://" + listener.Addr().String() + "/"
 		go func() {
 			if err := browser.OpenURL(url); err != nil {
@@ -206,7 +214,7 @@ func mains() error {
 	defer stop()
 
 	//log.Printf("Starting web server: http://%s/", listener.Addr().String())
-	log.Printf("Starting web server: http://localhost:%d/", *flagP)
+	log.Printf("Starting web server: http://localhost:%d/", cfg.Port)
 	defer log.Print("Web server stopped")
 
 	err = service.Serve(listener)
@@ -224,8 +232,10 @@ func main() {
 		runtime.GOOS,
 		runtime.GOARCH,
 		runtime.Version())
+	cfg := New()
+	struct2flag.BindDefault(cfg)
 	flag.Parse()
-	if err := mains(); err != nil {
+	if err := cfg.Run(); err != nil {
 		fmt.Fprintln(os.Stderr, err.Error())
 		os.Exit(1)
 	}
